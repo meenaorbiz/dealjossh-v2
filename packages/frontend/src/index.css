@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* 🚫 NATIVE OVERRIDES: Making it feel like a Capacitor App */
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    /* Prevents the whole screen from 'bouncing' on iOS scroll */
+    overflow: hidden; 
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+    /* Removes the grey flash when clicking buttons on mobile */
+    -webkit-tap-highlight-color: transparent;
+    @apply bg-[#FDFDFD] text-gray-900 font-sans;
+  }
+
+  /* 📜 MAIN CONTENT SCROLL: Ensure only the content area scrolls smoothly */
+  main {
+    -webkit-overflow-scrolling: touch;
+    overflow-y: auto;
+  }
+
+  /* ⌨️ INPUT FOCUS: Prevent iOS from zooming in on text inputs */
+  input, textarea {
+    font-size: 16px !important; 
+  }
+}
+
+@layer components {
+  /* 🎨 DEAL JOSH SIGNATURE BUTTON */
+  .btn-dj {
+    @apply w-full py-4 rounded-2xl font-black text-white shadow-lg 
+           transition-all duration-300 active:scale-[0.96]
+           bg-gradient-to-r from-orange-500 to-orange-600 
+           hover:shadow-orange-200/50 uppercase tracking-widest text-xs;
+  }
+
+  /* 💎 DJ CARD STYLE */
+  .dj-card {
+    @apply bg-white rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.05)] 
+           p-8 border border-gray-50 animate-in fade-in zoom-in-95 duration-500;
+  }
+  
+  /* 💫 GLASSMORPHISM HEADER (Optional) */
+  .glass-header {
+    @apply bg-white/80 backdrop-blur-md border-b border-gray-100;
+  }
+}
+
+/* 🧼 HIDE SCROLLBARS but keep functionality (for a cleaner PWA look) */
+::-webkit-scrollbar {
+  display: none;
+}

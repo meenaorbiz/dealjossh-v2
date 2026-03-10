@@ -1,0 +1,26 @@
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
+
+// 🛠️ Direct imports of your JSON dictionaries
+import enTranslation from './locales/en.json';
+import hiTranslation from './locales/hi.json';
+
+i18n
+  .use(initReactI18next)
+  .init({
+    resources: {
+      en: {
+        translation: enTranslation
+      },
+      hi: {
+        translation: hiTranslation
+      }
+    },
+    lng: 'hi', // 🚩 Default to Hindi as discussed
+    fallbackLng: 'en',
+    interpolation: {
+      escapeValue: false // react already safes from xss
+    }
+  });
+
+export default i18n;
