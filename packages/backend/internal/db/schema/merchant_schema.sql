@@ -1,0 +1,6 @@
+CREATE TABLE merchants (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    primary_mobile TEXT UNIQUE NOT NULL,
+    owner_name TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
